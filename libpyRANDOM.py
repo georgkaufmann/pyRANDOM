@@ -234,17 +234,17 @@ def dlaCreateBC(nx,ny,matrix,location='center'):
       matrix    - 2D array of state of grid points (modified)
     """
     if (location == 'center'):
-        # boundary nodes
+        # boundary nodes marked with -2
         matrix[:,0]    = -2
         matrix[:,ny-1] = -2
         matrix[0,:]    = -2
         matrix[nx-1,:] = -2
-        # seed nodes
+        # seed nodes marked with 1
         matrix[int(nx/2),int(ny/2)] = 1
     elif (location == 'bottom'):
-        # boundary nodes
+        # boundary nodes marked with -2
         matrix[:,ny-1] = -2
-        # seed nodes
+        # seed nodes marked with 1
         matrix[:,0] = 1
     return matrix
 
